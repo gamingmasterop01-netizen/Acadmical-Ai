@@ -1,0 +1,6 @@
+{
+  "name": "RedInk Tutor",
+  "description": "AI academic tutor and all-subject question solver with step-by-step explanations, personalized study plans, interactive practice problems, and a black-and-red live paper workspace.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

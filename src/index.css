@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #09090b;
+    color: #f4f4f5;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Black & Red Live Paper Canvas Textures */
+@keyframes livePaperDrift {
+  0% {
+    background-position: 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 32px 32px, 32px 32px;
+  }
+}
+
+.live-paper-grid {
+  background-color: #09090b;
+  background-image:
+    linear-gradient(to right, rgba(220, 38, 38, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 32px 32px;
+  animation: livePaperDrift 28s linear infinite;
+}
+
+.live-paper-ruled {
+  background-color: #09090b;
+  background-image:
+    linear-gradient(to right, rgba(220, 38, 38, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 100% 34px, 100% 34px;
+  background-position: 64px 0, 0 0;
+}
+
+.live-paper-dots {
+  background-color: #09090b;
+  background-image: radial-gradient(rgba(220, 38, 38, 0.28) 1.1px, transparent 1.1px);
+  background-size: 24px 24px;
+  animation: livePaperDrift 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-paper-grid,
+  .live-paper-dots {
+    animation: none;
+  }
+}
+
+/* Crisp Markdown & KaTeX Styling on Black & Red Paper */
+.tutor-prose {
+  font-size: 0.965rem;
+  line-height: 1.68;
+  color: #e4e4e7;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.tutor-prose h1,
+.tutor-prose h2,
+.tutor-prose h3,
+.tutor-prose h4 {
+  font-family: var(--font-display);
+  color: #fafafa;
+  font-weight: 600;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.01em;
+}
+
+.tutor-prose h2 {
+  font-size: 1.2rem;
+  border-bottom: 1px solid rgba(220, 38, 38, 0.22);
+  padding-bottom: 0.35rem;
+}
+
+.tutor-prose h3 {
+  font-size: 1.05rem;
+}
+
+.tutor-prose p {
+  margin-bottom: 0.85em;
+}
+
+.tutor-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.tutor-prose ul,
+.tutor-prose ol {
+  margin: 0.65em 0 0.9em 1.35em;
+}
+
+.tutor-prose ul {
+  list-style-type: disc;
+}
+
+.tutor-prose ol {
+  list-style-type: decimal;
+}
+
+.tutor-prose li {
+  margin-bottom: 0.38em;
+}
+
+.tutor-prose strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tutor-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: rgba(220, 38, 38, 0.12);
+  color: #fca5a5;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(220, 38, 38, 0.22);
+}
+
+.tutor-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background-color: #111114;
+  border: 1px solid #27272a;
+  border-radius: 0.625rem;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 0.9em 0;
+  color: #f4f4f5;
+}
+
+.tutor-prose blockquote {
+  margin: 0.9em 0;
+  padding: 0.75rem 1rem;
+  background-color: rgba(24, 24, 27, 0.7);
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  border-radius: 0.5rem;
+  color: #f4f4f5;
+}
+
+.tutor-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.tutor-prose th,
+.tutor-prose td {
+  border: 1px solid #27272a;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.tutor-prose th {
+  background-color: #141417;
+  color: #fafafa;
+  font-weight: 600;
+}
+
+.tutor-prose .katex-display {
+  margin: 0.9em 0;
+  padding: 0.75rem 1rem;
+  background-color: rgba(17, 17, 20, 0.85);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+.tutor-prose hr {
+  border: 0;
+  border-top: 1px solid rgba(220, 38, 38, 0.32);
+  margin: 1.1rem 0;
+}
+
+.tutor-prose .katex {
+  color: #fafafa;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #dc2626;
+}
